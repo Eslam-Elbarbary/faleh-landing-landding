@@ -170,7 +170,7 @@ export function HeroSection() {
                 src="/assets/app-screens/home.png"
                 alt="الشاشة الرئيسية لتطبيق فالح: العروض والتصنيفات والأكثر طلبًا"
                 width={398}
-                height={1175}
+                height={1184}
                 preload
                 heroAsset
                 pan

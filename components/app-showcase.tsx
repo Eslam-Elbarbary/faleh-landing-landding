@@ -10,7 +10,7 @@ const screens = [
     text: "العروض والتصنيفات والأكثر طلبًا في شاشة واحدة.",
     src: "/assets/app-screens/home.png",
     width: 398,
-    height: 1175,
+    height: 1184,
     alt: "الشاشة الرئيسية لتطبيق فالح",
   },
   {

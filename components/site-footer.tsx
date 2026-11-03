@@ -38,18 +38,17 @@ export function SiteFooter() {
 
       <div className="container-site grid grid-cols-2 gap-x-6 gap-y-10 pt-14 pb-10 lg:grid-cols-[1.6fr_1fr_1fr] lg:gap-12 lg:pt-16">
         <div className="col-span-2 lg:col-span-1">
-          <Link href="/#home" className="inline-flex items-center gap-3" aria-label="فالح — العودة للأعلى">
+          <Link href="/#home" className="inline-flex rounded-full" aria-label="فالح — العودة للأعلى">
             <Image
               src="/assets/logo.png"
               alt=""
               width={240}
               height={239}
-              sizes="56px"
-              className="size-14 rounded-full ring-2 ring-white/20"
+              sizes="96px"
+              className="size-[84px] rounded-full shadow-[0_14px_30px_-12px_rgba(0,0,0,0.6)] ring-[3px] ring-white/20"
             />
-            <span className="text-[30px] leading-none font-extrabold text-white">فالح</span>
           </Link>
-          <p className="mt-4 max-w-sm text-[15px] leading-[1.9] text-white/75">
+          <p className="mt-5 max-w-sm text-[15px] leading-[1.9] text-white/75">
             منصة زراعية تجمع المنتجات والخدمات والمعلومات التي يحتاجها المزارعون والمربون.
           </p>
         </div>
