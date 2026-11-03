@@ -1,0 +1,437 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   Faleh design tokens
+   ========================================================================= */
+:root {
+  /* brand greens (primary = 900) */
+  --green-950: #064a29;
+  --green-900: #086033;
+  --green-800: #0b6b3c;
+  --green-700: #147746;
+  --green-600: #208748;
+  --green-200: #cfe8d7;
+  --green-100: #eaf6ee;
+  --green-050: #f4faf5;
+
+  --gold: #f2bf3c;
+  --gold-soft: #fbefc9;
+
+  --ink: #10251a;
+  --body: #33443a;
+  --muted: #5d6b63;
+  --line: #e2ebe4;
+  --warm-white: #fbfcf8;
+  --background: #ffffff;
+
+  /* radii */
+  --radius-chip: 16px;
+  --radius-card: 22px;
+  --radius-panel: 32px;
+
+  /* elevation — layered, low-opacity, green-tinted */
+  --shadow-xs: 0 1px 2px rgba(16, 37, 26, 0.05);
+  --shadow-card: 0 1px 2px rgba(16, 37, 26, 0.04), 0 10px 28px -8px rgba(12, 83, 49, 0.12);
+  --shadow-lift: 0 2px 4px rgba(16, 37, 26, 0.04), 0 26px 50px -16px rgba(12, 83, 49, 0.24);
+  --shadow-float: 0 2px 6px rgba(16, 37, 26, 0.06), 0 18px 36px -12px rgba(12, 83, 49, 0.28);
+  --shadow-phone: 0 50px 80px -24px rgba(0, 33, 17, 0.45), 0 16px 32px -8px rgba(0, 33, 17, 0.2);
+
+  /* motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 200ms;
+  --dur-base: 320ms;
+
+  --header-h: 80px;
+}
+
+@theme inline {
+  --color-green-950: var(--green-950);
+  --color-green-900: var(--green-900);
+  --color-green-800: var(--green-800);
+  --color-green-700: var(--green-700);
+  --color-green-600: var(--green-600);
+  --color-green-200: var(--green-200);
+  --color-green-100: var(--green-100);
+  --color-green-050: var(--green-050);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-warm-white: var(--warm-white);
+  --color-background: var(--background);
+  --radius-chip: var(--radius-chip);
+  --radius-card: var(--radius-card);
+  --radius-panel: var(--radius-panel);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-card: var(--shadow-card);
+  --shadow-lift: var(--shadow-lift);
+  --shadow-float: var(--shadow-float);
+  --shadow-phone: var(--shadow-phone);
+  --ease-soft: var(--ease-out-soft);
+  --font-sans: var(--font-tajawal), system-ui, "Segoe UI", Tahoma, sans-serif;
+}
+
+/* =========================================================================
+   Type scale (fluid, Arabic-tuned line heights; no letter-spacing on Arabic)
+   ========================================================================= */
+@utility text-display {
+  font-size: clamp(60px, 3.2vw + 30px, 80px);
+  line-height: 1.02;
+  font-weight: 800;
+}
+@utility text-hero {
+  font-size: clamp(28px, 1.1vw + 22px, 39px);
+  line-height: 1.32;
+  font-weight: 800;
+}
+@utility text-section {
+  font-size: clamp(30px, 1.5vw + 19px, 46px);
+  line-height: 1.25;
+  font-weight: 800;
+}
+@utility text-card {
+  font-size: clamp(20px, 0.3vw + 17px, 22px);
+  line-height: 1.4;
+  font-weight: 700;
+}
+@utility text-lead {
+  font-size: clamp(17px, 0.2vw + 15.5px, 19px);
+  line-height: 1.85;
+}
+@utility text-copy {
+  font-size: 16.5px;
+  line-height: 1.8;
+}
+@utility text-support {
+  font-size: 15.5px;
+  line-height: 1.75;
+}
+@utility text-eyebrow {
+  font-size: 14.5px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+/* =========================================================================
+   Buttons
+   ========================================================================= */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  white-space: nowrap;
+  min-height: 54px;
+  padding-inline: 26px;
+  border-radius: 999px;
+  font-size: 16.5px;
+  font-weight: 700;
+  transition:
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    box-shadow var(--dur-base) var(--ease-out-soft),
+    transform var(--dur-base) var(--ease-out-soft);
+}
+@utility btn-primary {
+  background: var(--green-900);
+  color: #fff;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.15) inset, 0 14px 28px -10px rgba(8, 96, 51, 0.55);
+  &:hover {
+    background: var(--green-950);
+    transform: translateY(-1px);
+  }
+}
+@utility btn-secondary {
+  background: #fff;
+  color: var(--green-900);
+  box-shadow: inset 0 0 0 1.5px var(--green-200), var(--shadow-xs);
+  &:hover {
+    box-shadow: inset 0 0 0 1.5px var(--green-700), var(--shadow-card);
+    transform: translateY(-1px);
+  }
+}
+
+/* =========================================================================
+   Base
+   ========================================================================= */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 12px);
+}
+
+body {
+  background: var(--background);
+  color: var(--body);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+.container-site {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 64px);
+}
+
+/* =========================================================================
+   Phone screen pan (tall screenshots)
+   ========================================================================= */
+@keyframes screen-pan {
+  0%,
+  14% {
+    transform: translateY(0);
+  }
+  50%,
+  64% {
+    transform: translateY(var(--pan-distance, -50%));
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+.screen-pan {
+  animation: screen-pan 24s ease-in-out infinite;
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.float-soft {
+  animation: float-soft 7s ease-in-out infinite;
+}
+
+/* =========================================================================
+   Preloader + hero entrance choreography
+   - <html data-ready> is set when the preloader finishes (or immediately on
+     repeat visits / after a hard fallback), which starts the hero entrance.
+   ========================================================================= */
+#faleh-preloader {
+  transition:
+    opacity 520ms var(--ease-out-soft),
+    visibility 0s linear 520ms;
+}
+html[data-ready] #faleh-preloader {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+html:has(#faleh-preloader):not([data-ready]) body {
+  overflow: hidden;
+}
+
+@keyframes pl-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pl-pop {
+  from {
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes pl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pl-spin-rev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes pl-phone {
+  from {
+    opacity: 0;
+    transform: translateY(34px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pl-pulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+@keyframes pl-bar {
+  0% {
+    transform: translateX(110%);
+  }
+  100% {
+    transform: translateX(-110%);
+  }
+}
+
+/* stage geometry scales with the viewport */
+.pl-stage {
+  --stage: clamp(250px, 72vw, 360px);
+  --phone: calc(var(--stage) * 0.36);
+  --badge: calc(var(--stage) * 0.15);
+  width: var(--stage);
+  height: var(--stage);
+}
+.pl-fade {
+  opacity: 0;
+  animation: pl-in 600ms var(--ease-out-soft) forwards;
+  animation-delay: var(--d, 0ms);
+}
+.pl-pop {
+  transform: scale(0);
+  transform-origin: var(--o, center);
+  animation: pl-pop 520ms var(--ease-out-soft) forwards;
+  animation-delay: var(--d, 0ms);
+}
+.pl-pop-badge {
+  scale: 0;
+  animation: pl-badge 480ms var(--ease-out-soft) forwards;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes pl-badge {
+  to {
+    scale: 1;
+  }
+}
+.pl-phone {
+  opacity: 0;
+  animation: pl-phone 750ms var(--ease-out-soft) 120ms forwards;
+}
+.pl-orbit {
+  animation: pl-spin 26s linear infinite;
+}
+.pl-counter {
+  animation: pl-spin-rev 26s linear infinite;
+}
+.pl-arc {
+  transform-origin: 50px 50px;
+  animation: pl-spin 1.6s linear infinite;
+}
+.pl-pulse {
+  animation: pl-pulse 1.8s ease-out 900ms infinite;
+  opacity: 0;
+}
+.pl-bar {
+  animation: pl-bar 1.3s var(--ease-out-soft) infinite;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hero-phone {
+  from {
+    opacity: 0;
+    transform: translateY(42px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+html:not([data-ready]) .hero-in,
+html:not([data-ready]) .hero-in-phone,
+html:not([data-ready]) .hero-in-fade {
+  opacity: 0;
+}
+html[data-ready] .hero-in {
+  animation: hero-rise 650ms var(--ease-out-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+html[data-ready] .hero-in-phone {
+  animation: hero-phone 800ms var(--ease-out-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+html[data-ready] .hero-in-fade {
+  animation: hero-fade 1100ms ease-out both;
+  animation-delay: var(--d, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .screen-pan,
+  .float-soft,
+  .pl-orbit,
+  .pl-counter,
+  .pl-pulse,
+  .pl-bar {
+    animation: none;
+  }
+  .pl-fade,
+  .pl-pop {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .pl-pop-badge {
+    animation: none;
+    scale: 1;
+  }
+  .pl-phone {
+    animation: none;
+    opacity: 1;
+  }
+  .pl-arc {
+    animation-duration: 4s;
+  }
+  .hero-in,
+  .hero-in-phone,
+  .hero-in-fade,
+  html:not([data-ready]) .hero-in,
+  html:not([data-ready]) .hero-in-phone,
+  html:not([data-ready]) .hero-in-fade {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
