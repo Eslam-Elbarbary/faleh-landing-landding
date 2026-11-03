@@ -39,14 +39,15 @@ export function PartnersSection() {
           <Reveal delay={0.08}>
             <ul className="divide-y divide-line overflow-hidden rounded-panel bg-white shadow-card ring-1 ring-line">
               {partnerTypes.map(({ icon: Icon, title, text }) => (
-                <li key={title} className="group flex items-center gap-5 px-6 py-6 transition-colors duration-300 hover:bg-green-050 sm:px-8">
+                <li key={title} data-spotlight className="group relative flex items-center gap-5 px-6 py-6 transition-colors duration-300 hover:bg-green-050/50 sm:px-8">
                   <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-green-900 text-white shadow-[0_10px_22px_-10px_rgba(8,96,51,0.7)] transition-transform duration-300 ease-soft group-hover:-rotate-6">
                     <Icon aria-hidden className="size-[26px]" strokeWidth={1.7} />
                   </span>
                   <span>
-                    <span className="block text-card text-ink">{title}</span>
+                    <span className="block text-card text-ink transition-colors duration-300 group-hover:text-green-800">{title}</span>
                     <span className="mt-1 block text-support text-muted">{text}</span>
                   </span>
+                  <ArrowLeft aria-hidden className="ms-auto size-5 shrink-0 translate-x-2 text-green-700 opacity-0 transition duration-500 ease-soft group-hover:translate-x-0 group-hover:opacity-100" />
                 </li>
               ))}
             </ul>

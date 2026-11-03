@@ -6,6 +6,8 @@ import { StoreButtons } from "./store-buttons";
 
 /** Stagger helper for the CSS entrance choreography (see globals.css). */
 const d = (ms: number) => ({ ["--d" as string]: `${ms}ms` }) as CSSProperties;
+/** Stagger + parallax depth (px of drift at the edge of the hero). */
+const dp = (ms: number, depth: number) => ({ ["--d" as string]: `${ms}ms`, ["--depth" as string]: depth }) as CSSProperties;
 
 function FloatingChip({
   icon,
@@ -21,7 +23,7 @@ function FloatingChip({
   delay: number;
 }) {
   return (
-    <div aria-hidden className={`hero-in absolute z-20 ${className}`} style={d(delay)}>
+    <div aria-hidden className={`hero-in parallax absolute z-20 ${className}`} style={dp(delay, 34)}>
       <div className="float-soft flex items-center gap-3 rounded-chip bg-white/95 py-2.5 ps-2.5 pe-4 shadow-float ring-1 ring-black/[0.04] backdrop-blur">
         <span className="flex size-10 items-center justify-center rounded-xl bg-green-100 text-green-800">{icon}</span>
         <span className="leading-tight whitespace-nowrap">
@@ -35,17 +37,17 @@ function FloatingChip({
 
 export function HeroSection() {
   return (
-    <section id="home" aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-warm-white pt-[var(--header-h)]">
+    <section id="home" data-parallax-root aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-warm-white pt-[var(--header-h)]">
       {/* ---------- Atmosphere: warm light, pale green bloom, field band ---------- */}
       <div aria-hidden className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[radial-gradient(55%_60%_at_28%_42%,rgba(214,238,222,0.85)_0%,rgba(234,246,238,0.35)_55%,transparent_80%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(38%_42%_at_88%_8%,rgba(247,214,120,0.22)_0%,transparent_70%)]" />
         <div
-          className="hero-in-fade absolute inset-x-0 bottom-0 h-[230px] sm:h-[280px] lg:h-[300px]"
+          className="hero-in-fade absolute inset-x-0 bottom-0 h-[260px] sm:h-[300px] lg:h-[340px] 3xl:h-[400px]"
           style={{
             ...d(200),
-            maskImage: "linear-gradient(to top, #000 0%, rgba(0,0,0,0.85) 35%, transparent 100%)",
-            WebkitMaskImage: "linear-gradient(to top, #000 0%, rgba(0,0,0,0.85) 35%, transparent 100%)",
+            maskImage: "linear-gradient(to top, transparent 0%, #000 28%, rgba(0,0,0,0.85) 55%, transparent 100%)",
+            WebkitMaskImage: "linear-gradient(to top, transparent 0%, #000 28%, rgba(0,0,0,0.85) 55%, transparent 100%)",
           }}
         >
           <Image
@@ -60,7 +62,7 @@ export function HeroSection() {
         <Leaf className="absolute top-[18%] right-[3%] size-40 -rotate-12 text-green-700/[0.05]" strokeWidth={1} />
       </div>
 
-      <div className="container-site grid items-center gap-2 pt-8 pb-36 lg:grid-cols-[45fr_55fr] lg:gap-8 lg:pt-6 lg:pb-32 lg:min-h-[720px] xl:min-h-[740px]">
+      <div className="container-site grid items-center gap-2 pt-8 pb-36 lg:grid-cols-[46fr_54fr] lg:gap-8 lg:pt-6 lg:pb-32 lg:min-h-[720px] xl:min-h-[740px] 3xl:min-h-[820px] 4xl:min-h-[900px] 4xl:pb-40">
         {/* ================= Copy (right in RTL) ================= */}
         <div className="relative z-10 text-center lg:text-right">
           <span
@@ -101,7 +103,7 @@ export function HeroSection() {
           </p>
 
           <div className="hero-in mt-9" style={d(380)}>
-            <StoreButtons className="justify-center lg:justify-start" />
+            <StoreButtons compactAtLg className="justify-center lg:justify-start" />
           </div>
         </div>
 
@@ -111,11 +113,11 @@ export function HeroSection() {
             {/* farmer — supporting, far-left, softly masked behind the devices */}
             <div
               aria-hidden
-              className="hero-in-fade absolute top-[-9%] left-[-34%] hidden h-[118%] w-[66%] lg:block"
+              className="hero-in-fade parallax absolute top-[-9%] left-[-34%] hidden h-[118%] w-[66%] lg:block"
               style={{
-                ...d(450),
-                maskImage: "radial-gradient(62% 58% at 46% 42%, #000 40%, rgba(0,0,0,0.55) 66%, transparent 100%)",
-                WebkitMaskImage: "radial-gradient(62% 58% at 46% 42%, #000 40%, rgba(0,0,0,0.55) 66%, transparent 100%)",
+                ...dp(450, -10),
+                maskImage: "radial-gradient(closest-side at 52% 44%, #000 52%, rgba(0,0,0,0.55) 76%, transparent 100%)",
+                WebkitMaskImage: "radial-gradient(closest-side at 52% 44%, #000 52%, rgba(0,0,0,0.55) 76%, transparent 100%)",
               }}
             >
               <Image
@@ -138,7 +140,7 @@ export function HeroSection() {
             />
 
             {/* left / back: all categories */}
-            <div className="hero-in-phone absolute top-[14%] left-[27%] hidden w-[31%] lg:block" style={d(560)}>
+            <div className="hero-in-phone parallax absolute top-[14%] left-[27%] hidden w-[31%] lg:block" style={dp(560, 14)}>
               <AppPhone
                 src="/assets/app-screens/categories.png"
                 alt="شاشة جميع التصنيفات في تطبيق فالح"
@@ -151,8 +153,8 @@ export function HeroSection() {
 
             {/* right / back: category products */}
             <div
-              className="hero-in-phone absolute top-[12%] left-[52%] w-[44%] lg:top-[14%] lg:left-[71%] lg:w-[31%]"
-              style={d(640)}
+              className="hero-in-phone parallax absolute top-[12%] left-[52%] w-[44%] lg:top-[14%] lg:left-[71%] lg:w-[31%]"
+              style={dp(640, 16)}
             >
               <AppPhone
                 src="/assets/app-screens/category-products.png"
@@ -165,7 +167,7 @@ export function HeroSection() {
             </div>
 
             {/* center / front: home — the product hero */}
-            <div className="hero-in-phone absolute top-[1%] left-[5%] z-10 w-[58%] lg:top-[2%] lg:left-[45%] lg:w-[39%]" style={d(480)}>
+            <div className="hero-in-phone parallax absolute top-[1%] left-[5%] z-10 w-[58%] lg:top-[2%] lg:left-[45%] lg:w-[39%]" style={dp(480, 24)}>
               <AppPhone
                 src="/assets/app-screens/home.png"
                 alt="الشاشة الرئيسية لتطبيق فالح: العروض والتصنيفات والأكثر طلبًا"

@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 type RevealProps = {
   children: React.ReactNode;
   className?: string;
+  style?: React.CSSProperties;
   delay?: number;
   as?: "div" | "li" | "article";
 };
@@ -14,12 +15,13 @@ type RevealProps = {
  * Reduced-motion users get the final state immediately via the `[data-reveal]`
  * rule in globals.css (keeps server and client markup identical).
  */
-export function Reveal({ children, className, delay = 0, as = "div" }: RevealProps) {
+export function Reveal({ children, className, style, delay = 0, as = "div" }: RevealProps) {
   const Comp = motion[as];
   return (
     <Comp
       data-reveal
       className={className}
+      style={style}
       initial={{ opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -60px 0px" }}

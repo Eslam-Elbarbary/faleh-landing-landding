@@ -26,7 +26,7 @@ function FooterColumn({ title, children }: { title: string; children: React.Reac
 }
 
 const linkClass =
-  "inline-flex min-h-9 items-center text-[15px] text-white/75 transition-colors hover:text-white focus-visible:text-white";
+  "inline-flex min-h-11 items-center text-[15px] text-white/75 transition duration-300 ease-soft hover:-translate-x-1 hover:text-gold focus-visible:text-gold";
 
 export function SiteFooter() {
   return (
@@ -54,7 +54,7 @@ export function SiteFooter() {
         </div>
 
         <FooterColumn title="روابط سريعة">
-          <ul className="grid gap-1">
+          <ul className="grid">
             {quickLinks.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className={linkClass}>
@@ -66,7 +66,7 @@ export function SiteFooter() {
         </FooterColumn>
 
         <FooterColumn title="الدعم والمساعدة">
-          <ul className="grid gap-1">
+          <ul className="grid">
             {supportLinks.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className={linkClass}>
@@ -80,14 +80,14 @@ export function SiteFooter() {
       </div>
 
       <div className="container-site">
-        <div className="border-t border-white/10 py-6 text-center text-sm text-white/65">
+        <div className="border-t border-white/10 py-4 text-center text-sm text-white/65">
           <p>
             © <FooterYear /> جميع الحقوق محفوظة لشركة{" "}
             <a
               href="https://www.qeematech.net/"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-bold text-white underline-offset-4 transition-colors hover:text-gold hover:underline"
+              className="inline-flex min-h-11 items-center px-1 align-middle font-bold text-white underline-offset-4 transition-colors hover:text-gold hover:underline"
             >
               قيمة تك
             </a>

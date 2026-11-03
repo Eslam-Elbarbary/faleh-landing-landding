@@ -58,7 +58,7 @@ export function SiteHeader() {
             width={240}
             height={239}
             sizes="68px"
-            className="size-14 rounded-full shadow-[0_6px_16px_rgba(6,69,41,0.28)] ring-2 ring-white sm:size-[64px]"
+            className="size-14 rounded-full shadow-[0_6px_16px_rgba(6,69,41,0.28)] ring-2 ring-white sm:size-[64px] 4xl:size-[72px]"
           />
         </a>
 
@@ -71,8 +71,8 @@ export function SiteHeader() {
                   <a
                     href={link.href}
                     aria-current={isActive ? "true" : undefined}
-                    className={`inline-flex min-h-11 items-center rounded-full px-3.5 text-[16px] font-medium transition-colors duration-200 xl:px-4 ${
-                      isActive ? "bg-green-100 font-bold text-green-900" : "text-ink hover:bg-green-100 hover:text-green-800"
+                    className={`nav-link inline-flex min-h-11 items-center rounded-full px-3.5 text-[16px] font-medium transition-colors duration-200 xl:px-4 3xl:px-5 3xl:text-[17px] ${
+                      isActive ? "bg-green-100 font-bold text-green-900" : "text-ink hover:text-green-800"
                     }`}
                   >
                     {link.label}
@@ -97,6 +97,9 @@ export function SiteHeader() {
           </button>
         </div>
       </div>
+
+      {/* reading progress (scroll-driven; hidden where unsupported) */}
+      <span aria-hidden className="scroll-progress absolute inset-x-0 bottom-0 h-[2px] origin-right bg-linear-to-l from-green-700 via-green-600 to-gold" />
 
       <div
         id="mobile-menu"

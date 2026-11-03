@@ -55,7 +55,7 @@ export function AppShowcase() {
   return (
     <section id="experience" aria-labelledby="showcase-title" className="pt-10 pb-20 lg:pt-[150px] lg:pb-24">
       <div className="container-site">
-        <div className="relative grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-panel bg-green-050 ring-1 ring-line lg:min-h-[540px] lg:grid-cols-[0.82fr_1.18fr] lg:overflow-visible">
+        <div data-parallax-root className="relative grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-panel bg-green-050 ring-1 ring-line lg:min-h-[540px] lg:grid-cols-[0.82fr_1.18fr] 3xl:grid-cols-[0.9fr_1.1fr] 3xl:min-h-[600px] lg:overflow-visible">
           {/* panel texture: soft contour rings like ploughed furrows + a warm light */}
           <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-panel">
             <div className="absolute inset-0 bg-[repeating-radial-gradient(circle_at_30%_75%,rgba(20,119,70,0.07)_0_1px,transparent_1px_34px)]" />
@@ -64,7 +64,7 @@ export function AppShowcase() {
           </div>
 
           {/* ---------- Copy (right) ---------- */}
-          <Reveal className="relative z-10 px-6 pt-12 pb-8 sm:px-10 lg:self-center lg:py-16 lg:pr-14 lg:pl-0 lg:pr-16">
+          <Reveal className="relative z-10 px-6 pt-12 pb-8 sm:px-10 lg:self-center lg:py-16 lg:pr-14 lg:pl-6 lg:pr-16 3xl:pl-10">
             <SectionHeading
               id="showcase-title"
               align="start"
@@ -94,7 +94,12 @@ export function AppShowcase() {
               style={{ clipPath: "inset(-120px -40px 0 -40px round 0 0 32px 32px)" }}
             >
               {screens.map((s, i) => (
-                <Reveal key={s.key} delay={0.08 * i} className={`absolute ${desktopPlacement[i]}`}>
+                <Reveal
+                  key={s.key}
+                  delay={0.08 * i}
+                  className={`parallax absolute ${desktopPlacement[i]}`}
+                  style={{ ["--depth" as string]: [20, 13, 8][i] } as React.CSSProperties}
+                >
                   <div className="mb-4 flex justify-center">
                     <StepBadge n={i + 1} label={s.label} />
                   </div>
@@ -105,7 +110,7 @@ export function AppShowcase() {
                     height={s.height}
                     pan={s.key === "categories"}
                     sizes="(max-width: 1279px) 24vw, 280px"
-                    className="w-full"
+                    className="w-full transition-transform duration-500 ease-soft hover:-translate-y-3"
                     frameClassName={i === 0 ? "shadow-phone" : "shadow-[0_40px_60px_-24px_rgba(0,33,17,0.4),0_12px_24px_-10px_rgba(0,33,17,0.18)]"}
                   />
                 </Reveal>

@@ -22,7 +22,7 @@ export function HowItWorks() {
           />
         </Reveal>
 
-        <ol className="relative mt-14 grid gap-0 md:mt-16 xl:grid-cols-4 xl:gap-8">
+        <ol className="relative mt-14 grid gap-0 md:mt-16 md:grid-cols-2 md:gap-5 xl:grid-cols-4 xl:gap-8">
           {/* desktop connector line running through the step nodes (RTL: starts on the right) */}
           <span
             aria-hidden
@@ -33,23 +33,23 @@ export function HowItWorks() {
               as="li"
               key={title}
               delay={i * 0.08}
-              className="relative flex gap-5 pb-10 last:pb-0 xl:flex-col xl:items-center xl:pb-0 xl:text-center"
+              className="group relative flex gap-5 pb-10 last:pb-0 md:last:pb-6 md:rounded-card md:transition md:duration-500 md:ease-soft md:hover:-translate-y-1 md:hover:shadow-lift xl:hover:translate-y-0 xl:hover:shadow-none md:bg-white md:p-6 md:shadow-card md:ring-1 md:ring-line xl:flex-col xl:items-center xl:bg-transparent xl:p-0 xl:pb-0 xl:text-center xl:shadow-none xl:ring-0"
             >
               {/* mobile/tablet vertical connector */}
               {i < steps.length - 1 && (
-                <span aria-hidden className="absolute top-[60px] bottom-0 right-[29px] w-[2px] bg-linear-to-b from-green-700/60 to-green-200 xl:hidden" />
+                <span aria-hidden className="absolute top-[60px] bottom-0 right-[29px] w-[2px] bg-linear-to-b from-green-700/60 to-green-200 md:hidden" />
               )}
 
-              <span className="relative z-10 flex size-[60px] shrink-0 items-center justify-center rounded-full bg-white text-green-900 shadow-card ring-1 ring-green-200">
+              <span className="relative z-10 flex size-[60px] shrink-0 items-center justify-center rounded-full bg-white text-green-900 shadow-card ring-1 ring-green-200 transition duration-500 ease-soft group-hover:scale-110 group-hover:bg-green-900 group-hover:text-white group-hover:ring-green-900 group-hover:shadow-[0_16px_30px_-12px_rgba(8,96,51,0.75)]">
                 <Icon aria-hidden className="size-[26px]" strokeWidth={1.7} />
-                <span className="absolute -top-1 -left-1 flex size-6 items-center justify-center rounded-full bg-green-900 text-[12.5px] font-extrabold text-white ring-[3px] ring-warm-white">
+                <span className="absolute -top-1 -left-1 flex size-6 items-center justify-center rounded-full bg-green-900 text-[12.5px] font-extrabold text-white ring-[3px] ring-warm-white transition-colors duration-500 group-hover:bg-gold group-hover:text-green-950">
                   {i + 1}
                 </span>
               </span>
 
-              <div className="pt-1.5 xl:max-w-[250px] xl:pt-6">
+              <div className="pt-1.5 xl:max-w-[250px] xl:pt-6 3xl:max-w-[290px]">
                 <p className="text-eyebrow text-green-700">الخطوة {i + 1}</p>
-                <h3 className="mt-1.5 text-card text-ink">{title}</h3>
+                <h3 className="mt-1.5 text-card text-ink transition-colors duration-300 group-hover:text-green-800">{title}</h3>
                 <p className="mt-2 text-support text-muted">{text}</p>
               </div>
             </Reveal>

@@ -55,7 +55,7 @@ export function FeaturesGrid() {
             const Icon = f.icon;
             return (
               <Reveal as="li" key={f.title} delay={i * 0.06} className="h-full">
-                <article className="group relative flex h-full flex-col rounded-card bg-white p-2.5 shadow-card ring-1 ring-line transition duration-300 ease-soft hover:-translate-y-1 hover:shadow-lift hover:ring-green-200">
+                <article data-spotlight className="group relative flex h-full flex-col rounded-card bg-white p-2.5 shadow-card ring-1 ring-line transition duration-500 ease-soft hover:-translate-y-1.5 hover:shadow-[0_2px_4px_rgba(16,37,26,0.04),0_30px_60px_-18px_rgba(8,96,51,0.32)] hover:ring-green-600/40">
                   <div className="relative aspect-[16/10] overflow-hidden rounded-[16px] bg-green-100">
                     <Image
                       src={f.image}
@@ -67,13 +67,13 @@ export function FeaturesGrid() {
                     <span aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-black/25 to-transparent" />
                     <span
                       aria-hidden
-                      className="absolute right-3 bottom-3 flex size-11 items-center justify-center rounded-xl bg-white text-green-800 shadow-float"
+                      className="absolute right-3 bottom-3 flex size-11 items-center justify-center rounded-xl bg-white text-green-800 shadow-float transition duration-500 ease-soft group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-green-900 group-hover:text-white"
                     >
                       <Icon className="size-[22px]" strokeWidth={1.8} />
                     </span>
                   </div>
                   <div className="flex flex-1 flex-col px-3.5 pt-5 pb-3.5">
-                    <h3 className="text-card text-ink">{f.title}</h3>
+                    <h3 className="text-card text-ink transition-colors duration-300 group-hover:text-green-800">{f.title}</h3>
                     <p className="mt-2 flex-1 text-copy text-muted">{f.text}</p>
                     <a
                       href="#download"

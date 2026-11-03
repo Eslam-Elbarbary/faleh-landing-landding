@@ -12,7 +12,7 @@ const perks: { icon: LucideIcon; label: string }[] = [
 
 function SideChip({ icon: Icon, title, text, className }: { icon: LucideIcon; title: string; text: string; className: string }) {
   return (
-    <div aria-hidden className={`absolute z-20 hidden lg:block ${className}`}>
+    <div aria-hidden className={`parallax absolute z-20 hidden lg:block ${className}`} style={{ ["--depth" as string]: 26 } as React.CSSProperties}>
       <div className="float-soft flex items-center gap-3 rounded-chip bg-white py-2.5 ps-2.5 pe-4 shadow-[0_24px_40px_-16px_rgba(0,0,0,0.55)]">
         <span className="flex size-10 items-center justify-center rounded-xl bg-green-100 text-green-800">
           <Icon className="size-5" strokeWidth={1.8} />
@@ -31,7 +31,12 @@ export function DownloadCta() {
     <section id="download" aria-labelledby="download-title" className="pt-6 pb-20 lg:pt-24 lg:pb-24">
       <div className="container-site">
         <Reveal>
-          <div className="relative isolate rounded-panel bg-green-950 shadow-[0_40px_80px_-30px_rgba(6,74,41,0.6)]">
+          <div
+            data-parallax-root
+            data-spotlight
+            data-spotlight-dark
+            className="relative isolate rounded-panel bg-green-950 shadow-[0_40px_80px_-30px_rgba(6,74,41,0.6)]"
+          >
             {/* ---------- cinematic background (clipped to the panel) ---------- */}
             <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden rounded-panel">
               <Image
@@ -49,7 +54,7 @@ export function DownloadCta() {
               <span className="absolute inset-x-0 top-0 h-px bg-linear-to-l from-white/0 via-white/30 to-white/0" />
             </div>
 
-            <div className="grid items-stretch lg:min-h-[460px] lg:grid-cols-[1.08fr_1fr]">
+            <div className="grid items-stretch lg:min-h-[460px] lg:grid-cols-[1.08fr_1fr] 3xl:min-h-[520px] 4xl:min-h-[580px]">
               {/* ---------- copy (right) ---------- */}
               <div className="px-6 pt-12 pb-4 text-center sm:px-10 lg:self-center lg:py-16 lg:pr-16 lg:pl-0 lg:text-right">
                 <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-eyebrow text-gold ring-1 ring-white/15">
@@ -65,7 +70,7 @@ export function DownloadCta() {
                   {perks.map(({ icon: Icon, label }) => (
                     <li
                       key={label}
-                      className="flex items-center gap-2 rounded-full bg-white/[0.08] px-3.5 py-2 text-[15px] font-medium text-white/95 ring-1 ring-white/15"
+                      className="flex items-center gap-2 rounded-full bg-white/[0.08] px-3.5 py-2 text-[15px] font-medium text-white/95 ring-1 ring-white/15 transition duration-300 ease-soft hover:-translate-y-0.5 hover:bg-white/[0.14] hover:ring-gold/60"
                     >
                       <Icon aria-hidden className="size-[18px] text-gold" strokeWidth={1.8} />
                       {label}
@@ -88,13 +93,14 @@ export function DownloadCta() {
                   className="absolute inset-x-0 bottom-0 top-8 lg:-top-[70px]"
                   style={{ clipPath: "inset(-200px -80px 0 -80px round 0 0 32px 32px)" }}
                 >
+                  <div className="parallax absolute inset-0" style={{ ["--depth" as string]: 12 } as React.CSSProperties}>
                   <AppPhone
                     src="/assets/app-screens/splash.png"
                     alt="شاشة البداية لتطبيق فالح"
                     width={390}
                     height={844}
                     sizes="290px"
-                    className="absolute top-0 left-1/2 w-[230px] -translate-x-1/2 -rotate-3 sm:w-[250px] lg:w-[285px]"
+                    className="absolute top-0 left-1/2 w-[230px] -translate-x-1/2 -rotate-3 sm:w-[250px] lg:w-[285px] 3xl:w-[320px] 4xl:w-[350px]"
                     frameClassName="shadow-[0_60px_90px_-24px_rgba(0,0,0,0.7),0_18px_34px_-12px_rgba(0,0,0,0.4)]"
                   >
                     {/* splash: the real logo only */}
@@ -110,6 +116,7 @@ export function DownloadCta() {
                       />
                     </div>
                   </AppPhone>
+                  </div>
                 </div>
 
                 <SideChip icon={ShoppingBasket} title="منتجات زراعية" text="من الشركات والبائعين" className="top-[22%] left-[2%]" />

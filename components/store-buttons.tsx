@@ -26,11 +26,14 @@ function StoreButton({
   glyph,
   store,
   variant,
+  compactAtLg = false,
 }: {
   href: string | null;
   glyph: React.ReactNode;
   store: string;
   variant: Variant;
+  /** tighter sizing between 1024–1279px, where the hero copy column is narrow */
+  compactAtLg?: boolean;
 }) {
   const available = Boolean(href);
   const base =
@@ -45,7 +48,7 @@ function StoreButton({
     <a
       href={href ?? "#download"}
       {...(available ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`${base} ${color}`}
+      className={`${base} ${color} ${compactAtLg ? "lg:max-xl:min-w-[186px] lg:max-xl:gap-2.5 lg:max-xl:ps-3 lg:max-xl:pe-4" : ""} 3xl:min-h-[72px] 3xl:min-w-[230px]`}
       aria-label={available ? `حمّل فالح من ${store}` : `فالح على ${store} — قريبًا`}
     >
       {/* sheen sweep on hover */}
@@ -61,11 +64,19 @@ function StoreButton({
   );
 }
 
-export function StoreButtons({ variant = "dark", className = "" }: { variant?: Variant; className?: string }) {
+export function StoreButtons({
+  variant = "dark",
+  className = "",
+  compactAtLg = false,
+}: {
+  variant?: Variant;
+  className?: string;
+  compactAtLg?: boolean;
+}) {
   return (
     <div className={`flex flex-wrap items-center gap-3 ${className}`}>
-      <StoreButton href={storeLinks.googlePlay} glyph={<PlayGlyph className="size-7" />} store="Google Play" variant={variant} />
-      <StoreButton href={storeLinks.appStore} glyph={<AppleGlyph className="size-7" />} store="App Store" variant={variant} />
+      <StoreButton href={storeLinks.googlePlay} glyph={<PlayGlyph className="size-7" />} store="Google Play" variant={variant} compactAtLg={compactAtLg} />
+      <StoreButton href={storeLinks.appStore} glyph={<AppleGlyph className="size-7" />} store="App Store" variant={variant} compactAtLg={compactAtLg} />
     </div>
   );
 }

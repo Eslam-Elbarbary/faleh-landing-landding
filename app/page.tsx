@@ -1,8 +1,10 @@
 import { AppShowcase } from "@/components/app-showcase";
+import { BackToTop } from "@/components/back-to-top";
 import { DownloadCta } from "@/components/download-cta";
 import { FeaturesGrid } from "@/components/features-grid";
 import { HeroSection } from "@/components/hero-section";
 import { HowItWorks } from "@/components/how-it-works";
+import { InteractionEffects } from "@/components/interaction-effects";
 import { PartnersSection } from "@/components/partners-section";
 import { Preloader } from "@/components/preloader";
 import { QuickFeatures } from "@/components/quick-features";
@@ -35,6 +37,8 @@ export default function Home() {
         <DownloadCta />
       </main>
       <SiteFooter />
+      <BackToTop />
+      <InteractionEffects />
     </>
   );
 }
