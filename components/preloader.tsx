@@ -171,7 +171,7 @@ export function Preloader() {
         </p>
         <p className="pl-fade mt-5 inline-flex items-center gap-2 rounded-full bg-white/[0.07] px-3.5 py-1.5 text-[13px] text-white/70 ring-1 ring-white/10" style={v({ "--d": "940ms" })}>
           <Smartphone className="size-4 text-gold" />
-          قريبًا على Android و iOS
+          حمّل التطبيق الآن على Android و iOS
         </p>
       </div>
     </div>

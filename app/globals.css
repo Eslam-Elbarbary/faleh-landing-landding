@@ -269,6 +269,37 @@ body {
   animation: screen-pan 24s ease-in-out infinite;
 }
 
+/* =========================================================================
+   Device trio (inside-the-app section): a slow, staggered float so the stack
+   reads as three real devices rather than flat cut-outs.
+   ========================================================================= */
+@keyframes phone-float {
+  0%,
+  100% {
+    transform: rotateY(var(--ry, 0deg)) rotate(var(--rz, 0deg)) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotateY(var(--ry, 0deg)) rotate(var(--rz, 0deg)) translate3d(0, -14px, 0);
+  }
+}
+.phone-float {
+  position: relative;
+  transform: rotateY(var(--ry, 0deg)) rotate(var(--rz, 0deg));
+  animation: phone-float var(--float-dur, 8s) var(--ease-out-soft) var(--float-delay, 0ms) infinite;
+  will-change: transform;
+}
+
+/* =========================================================================
+   Feature carousel rail
+   ========================================================================= */
+.feature-rail {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.feature-rail::-webkit-scrollbar {
+  display: none;
+}
+
 @keyframes float-soft {
   0%,
   100% {
@@ -588,6 +619,7 @@ html[data-ready] .hero-in-fade {
   }
   .screen-pan,
   .float-soft,
+  .phone-float,
   .pl-orbit,
   .pl-counter,
   .pl-pulse,

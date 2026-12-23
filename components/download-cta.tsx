@@ -5,9 +5,9 @@ import { Reveal } from "./reveal";
 import { StoreButtons } from "./store-buttons";
 
 const perks: { icon: LucideIcon; label: string }[] = [
-  { icon: ShoppingBasket, label: "سوق زراعي متكامل" },
-  { icon: ChartNoAxesCombined, label: "أسعار السوق والطقس" },
-  { icon: Bot, label: "مساعد زراعي ذكي" },
+  { icon: ShoppingBasket, label: "سوق زراعي وبيطري" },
+  { icon: ChartNoAxesCombined, label: "بورصة الأسعار والطقس" },
+  { icon: Bot, label: "مساعد ذكي" },
 ];
 
 function SideChip({ icon: Icon, title, text, className }: { icon: LucideIcon; title: string; text: string; className: string }) {
@@ -64,7 +64,9 @@ export function DownloadCta() {
                 <h2 id="download-title" className="mt-5 text-section text-white">
                   ابدأ رحلتك الزراعية مع فالح
                 </h2>
-                <p className="mt-4 text-lead text-white/85">كل احتياجاتك الزراعية أصبحت أقرب إليك.</p>
+                <p className="mx-auto mt-4 max-w-[540px] text-lead text-white/85 lg:mx-0">
+                  كل اللي تحتاجه لشغلك الزراعي والبيطري، من منتجات وأسعار وخدمات وحلول ذكية، هتلاقيه معاك في تطبيق فالح.
+                </p>
 
                 <ul className="mt-7 flex flex-wrap justify-center gap-2.5 lg:justify-start">
                   {perks.map(({ icon: Icon, label }) => (
@@ -79,7 +81,6 @@ export function DownloadCta() {
                 </ul>
 
                 <StoreButtons variant="light" className="mt-9 justify-center lg:justify-start" />
-                <p className="mt-4 text-sm text-white/60">روابط المتاجر الرسمية ستُضاف فور إطلاق التطبيق.</p>
               </div>
 
               {/* ---------- phone stage (left) ---------- */}
@@ -94,28 +95,16 @@ export function DownloadCta() {
                   style={{ clipPath: "inset(-200px -80px 0 -80px round 0 0 32px 32px)" }}
                 >
                   <div className="parallax absolute inset-0" style={{ ["--depth" as string]: 12 } as React.CSSProperties}>
+                  {/* page 4 reference: a real application screenshot inside the mockup */}
                   <AppPhone
-                    src="/assets/app-screens/splash.png"
-                    alt="شاشة البداية لتطبيق فالح"
-                    width={390}
-                    height={844}
-                    sizes="290px"
+                    src="/assets/app-screens/home.png"
+                    alt="الشاشة الرئيسية لتطبيق فالح: العروض والتصنيفات والأكثر طلبًا"
+                    width={398}
+                    height={1184}
+                    sizes="(max-width: 639px) 230px, (max-width: 1023px) 250px, 320px"
                     className="absolute top-0 left-1/2 w-[230px] -translate-x-1/2 -rotate-3 sm:w-[250px] lg:w-[285px] 3xl:w-[320px] 4xl:w-[350px]"
                     frameClassName="shadow-[0_60px_90px_-24px_rgba(0,0,0,0.7),0_18px_34px_-12px_rgba(0,0,0,0.4)]"
-                  >
-                    {/* splash: the real logo only */}
-                    <div className="absolute inset-0 flex items-center justify-center pb-[12%]">
-                      <span aria-hidden className="absolute aspect-square w-[78%] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.18),transparent)]" />
-                      <Image
-                        src="/assets/logo.png"
-                        alt=""
-                        width={240}
-                        height={239}
-                        sizes="160px"
-                        className="relative aspect-square h-auto w-[58%] rounded-full shadow-[0_18px_40px_-12px_rgba(0,0,0,0.55)] ring-[5px] ring-white/15"
-                      />
-                    </div>
-                  </AppPhone>
+                  />
                   </div>
                 </div>
 

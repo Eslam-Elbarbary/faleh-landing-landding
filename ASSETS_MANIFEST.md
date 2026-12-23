@@ -12,8 +12,13 @@ All `/public/assets/visuals/*.webp` are locally generated visuals for this marke
 | `/assets/visuals/hero-farmer-hoe.webp` | 1536 × 1024 px | Alternative hero photo panel: hoe shoulder |
 | `/assets/visuals/hero-farmer.webp` | 1536 × 1024 px | Hero photo panel: elderly farmer arms crossed |
 | `/assets/visuals/hero-field-accent.webp` | 949 × 367 px | Small field accent or background panel only (cropped from collage) |
+| `/assets/visuals/hero-farmer-approved.webp` | 1536 × 1024 px | **Client-approved** hero character (page 2 reference of `ملاحظات_وتعديلات_موقع_فالح.docx`), converted from the document's PNG |
+| `/assets/logo-wordmark.png` | 714 × 432 px | The "فالح" wordmark lifted from `/assets/logo.png` (glyph shapes on transparency, dark green) — used for the hero display name |
+| `/assets/logo-wordmark-light.png` | 714 × 432 px | Same wordmark in white, for dark backgrounds |
 
 ## Notes
+- `logo.png` itself is **never modified**. The two wordmark files are derived assets generated once from it; the source logo is only 240 × 239 px, so a high-resolution (ideally vector) wordmark is still needed to render the name larger than ~340 px cleanly.
+- `hero-farmer.webp` and `hero-farmer-hoe.webp` are superseded in the hero by `hero-farmer-approved.webp` but kept in place.
 - The creative-direction screenshot is a conceptual image, NOT an implementable flat image background.
 - Avoid adding fabricated partner logos, false pricing/live market data, or nonfunctional download badges.
 - Use CSS `object-fit: cover` with object-position adjusted per breakpoint, never stretch the image.

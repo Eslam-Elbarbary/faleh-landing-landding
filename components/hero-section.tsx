@@ -1,7 +1,8 @@
 import Image from "next/image";
-import { ChartNoAxesCombined, Leaf, Sparkles } from "lucide-react";
+import { ChartNoAxesCombined, Leaf, Sparkles, Stethoscope } from "lucide-react";
 import type { CSSProperties } from "react";
 import { AppPhone } from "./app-phone";
+import { BrandWordmark } from "./brand-wordmark";
 import { StoreButtons } from "./store-buttons";
 
 /** Stagger helper for the CSS entrance choreography (see globals.css). */
@@ -70,19 +71,27 @@ export function HeroSection() {
             style={d(0)}
           >
             <Sparkles aria-hidden className="size-4 text-gold" />
-            منصة زراعية متكاملة
+            أكبر منصة زراعية وبيطرية في مصر
           </span>
 
           <h1 id="hero-title" className="mt-6">
-            <span className="hero-in relative inline-block text-display text-green-900" style={d(90)}>
-              فالح
-              <svg viewBox="0 0 64 48" aria-hidden className="absolute -top-2 -left-10 size-12 text-green-600 lg:size-14">
+            {/* the name is drawn exactly as it appears in the official logo */}
+            <span
+              className="hero-in relative mx-auto block w-[210px] max-w-full sm:w-[240px] lg:mx-0 lg:w-[300px] 3xl:w-[340px]"
+              style={d(90)}
+            >
+              <BrandWordmark preload />
+              <svg
+                viewBox="0 0 64 48"
+                aria-hidden
+                className="absolute -top-3 -left-9 size-11 text-green-600 lg:-left-12 lg:size-14"
+              >
                 <path d="M8 44C20 30 34 22 56 16" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
                 <path d="M56 4C38 2 26 12 30 28 46 30 58 20 56 4Z" fill="currentColor" />
               </svg>
             </span>
-            <span className="hero-in mt-4 block text-hero text-ink" style={d(180)}>
-              <span className="block">كل ما تحتاجه لأرضك وزراعتك</span>
+            <span className="hero-in mt-5 block text-hero text-ink" style={d(180)}>
+              <span className="block">كل اللي مزرعتك محتاجاه...</span>
               <span className="relative inline-block text-green-800">
                 في مكان واحد
                 <svg
@@ -97,9 +106,8 @@ export function HeroSection() {
             </span>
           </h1>
 
-          <p className="hero-in mx-auto mt-6 max-w-[500px] text-lead text-body lg:mx-0" style={d(280)}>
-            من المنتجات الزراعية ومقدمي الخدمات، إلى أسعار السوق والطقس والمساعد الذكي. فالح يجمع احتياجاتك الزراعية في
-            تجربة واحدة.
+          <p className="hero-in mx-auto mt-6 max-w-[520px] text-lead text-body lg:mx-0" style={d(280)}>
+            من مستلزمات الزراعة والدواجن والمواشي إلى الأدوية والخدمات البيطرية، فالح يجمع احتياجات نشاطك في منصة واحدة.
           </p>
 
           <div className="hero-in mt-9" style={d(380)}>
@@ -120,12 +128,13 @@ export function HeroSection() {
                 WebkitMaskImage: "radial-gradient(closest-side at 52% 44%, #000 52%, rgba(0,0,0,0.55) 76%, transparent 100%)",
               }}
             >
+              {/* approved character supplied with the client notes (page 2 reference) */}
               <Image
-                src="/assets/visuals/hero-farmer.webp"
+                src="/assets/visuals/hero-farmer-approved.webp"
                 alt=""
                 fill
                 sizes="40vw"
-                className="object-cover object-[0%_22%] opacity-90 saturate-[0.92]"
+                className="object-cover object-[34%_24%] opacity-90 saturate-[0.95]"
               />
             </div>
 
@@ -187,15 +196,15 @@ export function HeroSection() {
               className="top-[56%] left-[2%] hidden lg:block"
               delay={900}
               icon={<ChartNoAxesCombined aria-hidden className="size-5" strokeWidth={1.8} />}
-              title="أسعار السوق"
-              text="تابع الأسعار قبل البيع"
+              title="بورصة الأسعار"
+              text="تابع الأسعار أولًا بأول"
             />
             <FloatingChip
               className="bottom-[3%] left-[70%] hidden xl:block"
               delay={1000}
-              icon={<Sparkles aria-hidden className="size-5" strokeWidth={1.8} />}
-              title="مساعد زراعي ذكي"
-              text="اسأل واحصل على إجابة"
+              icon={<Stethoscope aria-hidden className="size-5" strokeWidth={1.8} />}
+              title="خدمات بيطرية"
+              text="دكتور بيطري ومهندس زراعي"
             />
           </div>
         </div>

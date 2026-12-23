@@ -1,5 +1,8 @@
 import { storeLinks } from "./site-data";
 
+/** Single source of truth for the download call to action. */
+const DOWNLOAD_LABEL = "حمّل التطبيق الآن";
+
 export function AppleGlyph({ className = "size-6" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden className={`fill-current ${className}`}>
@@ -43,23 +46,36 @@ function StoreButton({
       ? "bg-[linear-gradient(180deg,#1a211c_0%,#070a08_100%)] text-white ring-1 ring-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_18px_34px_-14px_rgba(0,0,0,0.55)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_24px_40px_-14px_rgba(8,96,51,0.6)]"
       : "bg-white text-ink ring-1 ring-black/5 shadow-[0_18px_34px_-14px_rgba(0,0,0,0.5)] hover:shadow-[0_26px_44px_-14px_rgba(0,0,0,0.6)]";
   const tile = variant === "dark" ? "bg-white/[0.08] ring-1 ring-white/10" : "bg-green-050 ring-1 ring-green-200/70";
+  const className = `${base} ${color} ${compactAtLg ? "lg:max-xl:min-w-[186px] lg:max-xl:gap-2.5 lg:max-xl:ps-3 lg:max-xl:pe-4" : ""} 3xl:min-h-[72px] 3xl:min-w-[230px]`;
+  const label = `حمّل فالح من ${store}`;
 
-  return (
-    <a
-      href={href ?? "#download"}
-      {...(available ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`${base} ${color} ${compactAtLg ? "lg:max-xl:min-w-[186px] lg:max-xl:gap-2.5 lg:max-xl:ps-3 lg:max-xl:pe-4" : ""} 3xl:min-h-[72px] 3xl:min-w-[230px]`}
-      aria-label={available ? `حمّل فالح من ${store}` : `فالح على ${store} — قريبًا`}
-    >
+  const content = (
+    <>
       {/* sheen sweep on hover */}
       <span aria-hidden className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/15 opacity-0 transition-all duration-700 ease-soft group-hover:left-[120%] group-hover:opacity-100" />
       <span className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${tile}`}>{glyph}</span>
       <span className="flex flex-col items-start leading-tight">
-        <span className="text-[12.5px] font-medium opacity-75">{available ? "حمّل التطبيق من" : "قريبًا على"}</span>
+        <span className="text-[12.5px] font-medium whitespace-nowrap opacity-75">{DOWNLOAD_LABEL}</span>
         <span dir="ltr" className="mt-0.5 text-[20px] font-bold">
           {store}
         </span>
       </span>
+    </>
+  );
+
+  // Without a verified store URL the button keeps its design but stays
+  // non-navigable, so no fabricated link is ever shipped.
+  if (!available) {
+    return (
+      <button type="button" disabled aria-label={label} className={`${className} disabled:cursor-not-allowed`}>
+        {content}
+      </button>
+    );
+  }
+
+  return (
+    <a href={href as string} target="_blank" rel="noopener noreferrer" className={className} aria-label={label}>
+      {content}
     </a>
   );
 }
@@ -88,21 +104,34 @@ export function StoreButtons({
  */
 function HeaderStoreButton({ href, glyph, store }: { href: string | null; glyph: React.ReactNode; store: string }) {
   const available = Boolean(href);
-  return (
-    <a
-      href={href ?? "#download"}
-      {...(available ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      aria-label={available ? `حمّل فالح من ${store}` : `فالح على ${store} — قريبًا`}
-      className="group relative inline-flex h-11 min-w-11 items-center justify-center gap-2 overflow-hidden rounded-[14px] bg-[linear-gradient(180deg,#1a211c_0%,#070a08_100%)] px-2.5 text-white ring-1 ring-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_10px_22px_-10px_rgba(0,0,0,0.6)] transition duration-300 ease-soft hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_16px_28px_-12px_rgba(8,96,51,0.7)] sm:h-12 sm:ps-3 sm:pe-4 lg:px-2.5 xl:ps-3 xl:pe-4"
-    >
+  const label = `حمّل فالح من ${store}`;
+  const className =
+    "group relative inline-flex h-11 min-w-11 items-center justify-center gap-2 overflow-hidden rounded-[14px] bg-[linear-gradient(180deg,#1a211c_0%,#070a08_100%)] px-2.5 text-white ring-1 ring-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_10px_22px_-10px_rgba(0,0,0,0.6)] transition duration-300 ease-soft hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_16px_28px_-12px_rgba(8,96,51,0.7)] sm:h-12 sm:ps-3 sm:pe-4 md:px-2.5 xl:ps-3 xl:pe-4";
+
+  const content = (
+    <>
       <span aria-hidden className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/15 opacity-0 transition-all duration-700 ease-soft group-hover:left-[120%] group-hover:opacity-100" />
       {glyph}
-      <span className="hidden flex-col items-start leading-none sm:flex lg:hidden xl:flex">
-        <span className="text-[10.5px] font-medium opacity-70">{available ? "حمّل من" : "قريبًا على"}</span>
+      <span className="hidden flex-col items-start leading-none sm:flex md:hidden xl:flex">
+        <span className="text-[10.5px] font-medium whitespace-nowrap opacity-70">{DOWNLOAD_LABEL}</span>
         <span dir="ltr" className="mt-1 text-[15px] font-bold whitespace-nowrap">
           {store}
         </span>
       </span>
+    </>
+  );
+
+  if (!available) {
+    return (
+      <button type="button" disabled aria-label={label} className={`${className} disabled:cursor-not-allowed`}>
+        {content}
+      </button>
+    );
+  }
+
+  return (
+    <a href={href as string} target="_blank" rel="noopener noreferrer" aria-label={label} className={className}>
+      {content}
     </a>
   );
 }

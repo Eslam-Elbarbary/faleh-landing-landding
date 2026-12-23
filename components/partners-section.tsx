@@ -1,15 +1,29 @@
-import { ArrowLeft, Building2, Handshake, Landmark, Truck, type LucideIcon } from "lucide-react";
+import { ArrowLeft, Building2, Handshake, Landmark, Stethoscope, type LucideIcon } from "lucide-react";
 import { Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
+import { appDestination, appDestinationIsExternal } from "./site-data";
 
 /**
  * No authorized partner logos were supplied, so this section describes the
  * partnership programme (categories) instead of displaying invented brands.
+ * Wording follows the client notes.
  */
 const partnerTypes: { icon: LucideIcon; title: string; text: string }[] = [
-  { icon: Building2, title: "شركات المستلزمات الزراعية", text: "اعرض منتجاتك للمزارعين مع سلة وطلبات من داخل التطبيق." },
-  { icon: Truck, title: "مقدمو الخدمات", text: "خدمات زراعية وبيطرية ونقل وعمالة تصل لمن يحتاجها." },
-  { icon: Landmark, title: "الجهات والمؤسسات", text: "تعاون يدعم المزارع ويطوّر القطاع الزراعي." },
+  {
+    icon: Building2,
+    title: "شركات المنتجات والمستلزمات",
+    text: "اعرض منتجاتك داخل تطبيق فالح، واستقبل طلبات العملاء من خلال التطبيق.",
+  },
+  {
+    icon: Stethoscope,
+    title: "مقدمو الخدمات الزراعية والبيطرية",
+    text: "عرّف المزارعين والمربين بخدماتك، وسهّل وصول المهتمين إليك.",
+  },
+  {
+    icon: Landmark,
+    title: "الشركات والجهات والمؤسسات",
+    text: "افتح آفاقًا للتعاون والمشاركة في تطوير المنظومة الزراعية والبيطرية.",
+  },
 ];
 
 export function PartnersSection() {
@@ -23,11 +37,15 @@ export function PartnersSection() {
               id="partners-title"
               align="start"
               eyebrow="شركاؤنا"
-              title="شراكات تدعم القطاع الزراعي"
-              subtitle="نبني مع الشركات ومقدمي الخدمات والمؤسسات منظومة تخدم المزارع والمربي. هل تمثل جهة زراعية؟ انضم إلى فالح."
+              title="شركاء يساهمون في تطوير القطاع الزراعي"
+              subtitle="يجمع فالح الشركات ومقدمي الخدمات والجهات العاملة في القطاع الزراعي والبيطري، في منظومة رقمية تربطهم بالمزارعين والمربين وتفتح فرصًا جديدة للتواصل والنمو."
             />
             <div className="mt-8 flex justify-center md:justify-start">
-              <a href="#download" className="btn btn-primary group">
+              <a
+                href={appDestination}
+                {...(appDestinationIsExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="btn btn-primary group"
+              >
                 <Handshake aria-hidden className="size-5" />
                 انضم كشريك
                 <ArrowLeft aria-hidden className="size-[18px] transition-transform duration-300 group-hover:-translate-x-1" />

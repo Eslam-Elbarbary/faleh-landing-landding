@@ -1,12 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FooterYear } from "./footer-year";
+import { contactEmails } from "./site-data";
+import { FooterSocialLinks } from "./social-links";
 
 const quickLinks = [
   { href: "/#home", label: "الرئيسية" },
-  { href: "/#features", label: "مزايا التطبيق" },
+  { href: "/#features", label: "جوّه فالح" },
   { href: "/#how-it-works", label: "كيف يعمل" },
   { href: "/#partners", label: "شركاؤنا" },
+  { href: "/#contact", label: "تواصل معنا" },
 ];
 
 const supportLinks = [
@@ -49,8 +52,10 @@ export function SiteFooter() {
             />
           </Link>
           <p className="mt-5 max-w-sm text-[15px] leading-[1.9] text-white/75">
-            منصة زراعية تجمع المنتجات والخدمات والمعلومات التي يحتاجها المزارعون والمربون.
+            أكبر منصة زراعية وبيطرية في مصر، تجمع المنتجات والخدمات والمعلومات التي يحتاجها المزارعون والمربون.
           </p>
+          <p className="mt-5 text-base font-extrabold text-white">تابعنا</p>
+          <FooterSocialLinks className="mt-3" />
         </div>
 
         <FooterColumn title="روابط سريعة">
@@ -74,6 +79,16 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
+            <li>
+              <a href={`mailto:${contactEmails.partnerships}`} className={linkClass} dir="ltr">
+                {contactEmails.partnerships}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${contactEmails.support}`} className={linkClass} dir="ltr">
+                {contactEmails.support}
+              </a>
+            </li>
           </ul>
         </FooterColumn>
 

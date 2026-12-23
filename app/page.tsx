@@ -1,5 +1,6 @@
 import { AppShowcase } from "@/components/app-showcase";
 import { BackToTop } from "@/components/back-to-top";
+import { ContactSection } from "@/components/contact-section";
 import { DownloadCta } from "@/components/download-cta";
 import { FeaturesGrid } from "@/components/features-grid";
 import { HeroSection } from "@/components/hero-section";
@@ -35,6 +36,7 @@ export default function Home() {
         <HowItWorks />
         <PartnersSection />
         <DownloadCta />
+        <ContactSection />
       </main>
       <SiteFooter />
       <BackToTop />

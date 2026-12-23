@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { navLinks } from "./site-data";
+import { HeaderSocialLinks } from "./social-links";
 import { HeaderStoreButtons } from "./store-buttons";
 
 export function SiteHeader() {
@@ -51,19 +52,23 @@ export function SiteHeader() {
       }`}
     >
       <div className="container-site flex h-[var(--header-h)] items-center justify-between gap-4">
-        <a href="#home" className="flex shrink-0 items-center rounded-full" aria-label="فالح — الصفحة الرئيسية">
-          <Image
-            src="/assets/logo.png"
-            alt=""
-            width={240}
-            height={239}
-            sizes="68px"
-            className="size-14 rounded-full shadow-[0_6px_16px_rgba(6,69,41,0.28)] ring-2 ring-white sm:size-[64px] 4xl:size-[72px]"
-          />
-        </a>
+        {/* RTL: logo first (right edge), social icons immediately after it */}
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <a href="#home" className="flex shrink-0 items-center rounded-full" aria-label="فالح — الصفحة الرئيسية">
+            <Image
+              src="/assets/logo.png"
+              alt=""
+              width={240}
+              height={239}
+              sizes="68px"
+              className="size-14 rounded-full shadow-[0_6px_16px_rgba(6,69,41,0.28)] ring-2 ring-white sm:size-[64px] 4xl:size-[72px]"
+            />
+          </a>
+          <HeaderSocialLinks className="hidden md:flex" />
+        </div>
 
-        <nav aria-label="التنقل الرئيسي" className="hidden lg:block">
-          <ul className="flex items-center gap-1 xl:gap-2">
+        <nav aria-label="التنقل الرئيسي" className="hidden xl:block">
+          <ul className="flex items-center gap-0.5 xl:gap-1.5">
             {navLinks.map((link) => {
               const isActive = active === link.href;
               return (
@@ -71,7 +76,7 @@ export function SiteHeader() {
                   <a
                     href={link.href}
                     aria-current={isActive ? "true" : undefined}
-                    className={`nav-link inline-flex min-h-11 items-center rounded-full px-3.5 text-[16px] font-medium transition-colors duration-200 xl:px-4 3xl:px-5 3xl:text-[17px] ${
+                    className={`nav-link inline-flex min-h-11 items-center rounded-full px-3 text-[15.5px] font-medium transition-colors duration-200 xl:px-3.5 xl:text-[16px] 3xl:px-5 3xl:text-[17px] ${
                       isActive ? "bg-green-100 font-bold text-green-900" : "text-ink hover:text-green-800"
                     }`}
                   >
@@ -91,7 +96,7 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "إغلاق القائمة" : "فتح القائمة"}
-            className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-green-900 ring-1 ring-line transition hover:bg-green-100 lg:hidden"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-green-900 ring-1 ring-line transition hover:bg-green-100 xl:hidden"
           >
             {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
           </button>
@@ -104,7 +109,7 @@ export function SiteHeader() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="border-t border-line bg-white/95 backdrop-blur-md lg:hidden"
+        className="border-t border-line bg-white/95 backdrop-blur-md xl:hidden"
       >
         <nav aria-label="قائمة الجوال" className="container-site py-3">
           <ul className="grid gap-1">
@@ -122,6 +127,10 @@ export function SiteHeader() {
               </li>
             ))}
           </ul>
+          <div className="mt-3 border-t border-line pt-3 md:hidden">
+            <p className="mb-2 text-eyebrow text-green-700">تابعنا</p>
+            <HeaderSocialLinks />
+          </div>
         </nav>
       </div>
     </header>
