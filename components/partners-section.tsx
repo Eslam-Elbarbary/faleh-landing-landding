@@ -1,7 +1,7 @@
 import { ArrowLeft, Building2, Handshake, Landmark, Stethoscope, type LucideIcon } from "lucide-react";
 import { Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
-import { appDestination, appDestinationIsExternal } from "./site-data";
+import { socialLinks } from "./site-data";
 
 /**
  * No authorized partner logos were supplied, so this section describes the
@@ -42,8 +42,9 @@ export function PartnersSection() {
             />
             <div className="mt-8 flex justify-center md:justify-start">
               <a
-                href={appDestination}
-                {...(appDestinationIsExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                href={socialLinks.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="btn btn-primary group"
               >
                 <Handshake aria-hidden className="size-5" />

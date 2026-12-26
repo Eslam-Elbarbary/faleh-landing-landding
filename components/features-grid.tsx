@@ -174,13 +174,17 @@ export function FeaturesGrid() {
           aria-label="مزايا تطبيق فالح"
           className="feature-rail mt-5 grid grid-flow-col auto-cols-[86%] gap-5 overflow-x-auto overscroll-x-contain pb-3 sm:auto-cols-[calc((100%-1.25rem)/2)] lg:auto-cols-[calc((100%-2.5rem)/3)] xl:auto-cols-[calc((100%-3.75rem)/4)]"
         >
-            {
-              features.map(({ title, text, icon: Icon, image }, i) => (
-                <li key={title} className="snap-start">
-                  <article
-                    data-spotlight
-                    className="group relative flex h-full flex-col overflow-hidden rounded-card bg-white shadow-card ring-1 ring-line transition duration-500 ease-soft hover:-translate-y-1.5 hover:shadow-[0_2px_4px_rgba(16,37,26,0.04),0_30px_60px_-18px_rgba(8,96,51,0.32)] hover:ring-green-600/40"
-                  >
+          {
+              features.map(({ title, text, icon: Icon, image }, i) => {
+                const isLast = i === features.length - 1;
+                const href = isLast ? "#contact" : appDestination;
+                const isExternal = !isLast && appDestinationIsExternal;
+                return (
+                  <li key={title} className="snap-start">
+                    <article
+                      data-spotlight
+                      className="group relative flex h-full flex-col overflow-hidden rounded-card bg-white shadow-card ring-1 ring-line transition duration-500 ease-soft hover:-translate-y-1.5 hover:shadow-[0_2px_4px_rgba(16,37,26,0.04),0_30px_60px_-18px_rgba(8,96,51,0.32)] hover:ring-green-600/40"
+                    >
                       {/* brand media head: feature photo, subtle dark-green scrim, icon plate */}
                       <div className="relative h-[144px] overflow-hidden bg-green-900">
                         <Image
@@ -194,51 +198,53 @@ export function FeaturesGrid() {
                           aria-hidden
                           className="absolute inset-0 bg-linear-to-t from-green-950/75 via-green-900/25 to-transparent"
                         />
-                          <span className="relative z-10 mt-4 mr-5 flex size-[54px] items-center justify-center rounded-2xl bg-white/95 text-green-900 shadow-float transition duration-500 ease-soft group-hover:-rotate-6 group-hover:scale-110">
-                            <Icon aria-hidden className="size-7" strokeWidth={1.6} />
-                          </span>
-                            <span className="absolute bottom-3 left-5 z-10 text-[13px] font-extrabold text-white/80">
-                              {String(i + 1).padStart(2, "0")}
-                            </span>
-                          </div>
-
-                          <div className="flex flex-1 flex-col px-5 pt-5 pb-4">
-                            <h3 className="text-card text-ink transition-colors duration-300 group-hover:text-green-800">{title}</h3>
-                            <p className="mt-2 flex-1 text-copy text-muted">{text}</p>
-                            <a
-                              href={appDestination}
-                              {...(appDestinationIsExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                              className="mt-5 inline-flex min-h-11 items-center gap-2.5 self-start rounded-full text-[15.5px] font-bold text-green-800 after:absolute after:inset-0 after:rounded-card after:content-['']"
-                              aria-label={`${title} — اكتشف المزيد في تطبيق فالح`}
-                            >
-                              <span className="flex size-10 items-center justify-center rounded-full bg-green-100 text-green-800 transition duration-300 ease-soft group-hover:bg-green-900 group-hover:text-white">
-                                <ArrowLeft aria-hidden className="size-[18px] transition-transform duration-300 ease-soft group-hover:-translate-x-0.5" />
-                              </span>
-                              <span className="transition-transform duration-300 ease-soft group-hover:-translate-x-1">اكتشف المزيد</span>
-                            </a>
-                          </div>
-                        </article>
-                      </li>
-          ))}
-                    </ul>
-
-                    {pages > 1 && (
-                      <div className="mt-6 flex justify-center gap-2" role="tablist" aria-label="صفحات المزايا">
-                        {Array.from({ length: pages }, (_, i) => (
-                          <button
-                            key={i}
-                            type="button"
-                            role="tab"
-                            aria-selected={page === i}
-                            aria-label={`الصفحة ${i + 1}`}
-                            onClick={() => goToPage(i)}
-                            className={`h-2.5 rounded-full transition-all duration-300 ease-soft ${page === i ? "w-8 bg-green-800" : "w-2.5 bg-green-200 hover:bg-green-600"
-                              }`}
-                          />
-                        ))}
+                        <span className="relative z-10 mt-4 mr-5 flex size-[54px] items-center justify-center rounded-2xl bg-white/95 text-green-900 shadow-float transition duration-500 ease-soft group-hover:-rotate-6 group-hover:scale-110">
+                          <Icon aria-hidden className="size-7" strokeWidth={1.6} />
+                        </span>
+                        <span className="absolute bottom-3 left-5 z-10 text-[13px] font-extrabold text-white/80">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
                       </div>
-                    )}
-                  </div>
-                </section>
-              );
+
+                      <div className="flex flex-1 flex-col px-5 pt-5 pb-4">
+                        <h3 className="text-card text-ink transition-colors duration-300 group-hover:text-green-800">{title}</h3>
+                        <p className="mt-2 flex-1 text-copy text-muted">{text}</p>
+                        <a
+                          href={href}
+                          {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                          className="mt-5 inline-flex min-h-11 items-center gap-2.5 self-start rounded-full text-[15.5px] font-bold text-green-800 after:absolute after:inset-0 after:rounded-card after:content-['']"
+                          aria-label={isLast ? `${title} — تابعنا على منصات التواصل` : `${title} — اكتشف المزيد في تطبيق فالح`}
+                        >
+                          <span className="flex size-10 items-center justify-center rounded-full bg-green-100 text-green-800 transition duration-300 ease-soft group-hover:bg-green-900 group-hover:text-white">
+                            <ArrowLeft aria-hidden className="size-[18px] transition-transform duration-300 ease-soft group-hover:-translate-x-0.5" />
+                          </span>
+                          <span className="transition-transform duration-300 ease-soft group-hover:-translate-x-1">اكتشف المزيد</span>
+                        </a>
+                      </div>
+                    </article>
+                  </li>
+          );
+              })
             }
+        </ul>
+
+        {pages > 1 && (
+          <div className="mt-6 flex justify-center gap-2" role="tablist" aria-label="صفحات المزايا">
+            {Array.from({ length: pages }, (_, i) => (
+              <button
+                key={i}
+                type="button"
+                role="tab"
+                aria-selected={page === i}
+                aria-label={`الصفحة ${i + 1}`}
+                onClick={() => goToPage(i)}
+                className={`h-2.5 rounded-full transition-all duration-300 ease-soft ${page === i ? "w-8 bg-green-800" : "w-2.5 bg-green-200 hover:bg-green-600"
+                  }`}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
