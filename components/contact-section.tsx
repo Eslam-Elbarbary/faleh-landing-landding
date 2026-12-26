@@ -56,7 +56,7 @@ export function ContactSection() {
                       <span className="block text-[17px] font-bold text-ink transition-colors duration-300 group-hover:text-green-800">
                         {title}
                       </span>
-                      <span className="mt-1 flex items-center gap-2 text-[15px] font-bold text-green-800" dir="ltr">
+                      <span className="mt-1 inline-flex max-w-full items-center gap-2 text-[15px] font-bold text-green-800" dir="ltr">
                         <Mail aria-hidden className="size-4 shrink-0" />
                         <span className="truncate">{email}</span>
                       </span>
@@ -73,7 +73,7 @@ export function ContactSection() {
             <div className="rounded-panel bg-white p-6 shadow-card ring-1 ring-line sm:p-8">
               <h3 className="text-card text-ink">تواصلوا معنا</h3>
               <p className="mt-2 text-support text-muted">
-                اكتب لنا رسالتك وستصل مباشرة إلى <span dir="ltr" className="font-bold text-green-800">{contactEmails.partnerships}</span>
+                اكتب لنا رسالتك وستصل مباشرة إلى <span dir="ltr" className="font-bold text-green-800">{contactEmails.formRecipient}</span>
               </p>
               <div className="mt-6">
                 <ContactForm />

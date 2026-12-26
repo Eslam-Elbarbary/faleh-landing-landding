@@ -88,14 +88,14 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
   // Credentials live only on the server. Nothing here is exposed to the browser.
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.CONTACT_FROM_EMAIL;
-  const to = process.env.CONTACT_TO_EMAIL ?? contactEmails.partnerships;
+  const to = process.env.CONTACT_TO_EMAIL ?? contactEmails.formRecipient;
 
   if (!apiKey || !from) {
     // Not configured: say so honestly rather than reporting a false success.
     console.error("[contact] email delivery is not configured (RESEND_API_KEY / CONTACT_FROM_EMAIL missing)");
     return {
       status: "error",
-      message: `خدمة إرسال الرسائل غير مُفعّلة على الخادم حاليًا. يرجى مراسلتنا مباشرة على ${contactEmails.partnerships}`,
+      message: `خدمة إرسال الرسائل غير مُفعّلة على الخادم حاليًا. يرجى مراسلتنا مباشرة على ${contactEmails.formRecipient}`,
       values,
     };
   }
@@ -128,7 +128,7 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
       console.error("[contact] delivery failed", response.status, await response.text().catch(() => ""));
       return {
         status: "error",
-        message: `تعذّر إرسال رسالتك الآن. يرجى المحاولة لاحقًا أو مراسلتنا على ${contactEmails.partnerships}`,
+        message: `تعذّر إرسال رسالتك الآن. يرجى المحاولة لاحقًا أو مراسلتنا على ${contactEmails.formRecipient}`,
         values,
       };
     }
@@ -136,7 +136,7 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
     console.error("[contact] delivery error", error);
     return {
       status: "error",
-      message: `تعذّر الاتصال بخدمة البريد. يرجى المحاولة لاحقًا أو مراسلتنا على ${contactEmails.partnerships}`,
+      message: `تعذّر الاتصال بخدمة البريد. يرجى المحاولة لاحقًا أو مراسلتنا على ${contactEmails.formRecipient}`,
       values,
     };
   }

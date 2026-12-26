@@ -80,7 +80,7 @@ export function HeroSection() {
               className="hero-in relative mx-auto block w-[210px] max-w-full sm:w-[240px] lg:mx-0 lg:w-[300px] 3xl:w-[340px]"
               style={d(90)}
             >
-              <BrandWordmark preload />
+              <BrandWordmark />
               <svg
                 viewBox="0 0 64 48"
                 aria-hidden

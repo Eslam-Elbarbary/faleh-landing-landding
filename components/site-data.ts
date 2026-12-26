@@ -34,32 +34,31 @@ export const appDestination =
 export const appDestinationIsExternal = appDestination.startsWith("http");
 
 export const contactEmails = {
-  partnerships: "info@faleeh.com",
+  /** Companies & partnerships enquiries. */
+  partnerships: "partners@faleeh.com",
+  /** Technical support. */
   support: "support@faleeh.com",
+  /** Where the contact form delivers. Unchanged — confirm before editing. */
+  formRecipient: "info@faleeh.com",
 } as const;
 
-export type SocialKey = "facebook" | "tiktok" | "instagram" | "snapchat" | "whatsapp";
+export type SocialKey = "facebook" | "tiktok" | "instagram" | "youtube" | "snapchat" | "whatsapp";
 
-/**
- * Official social accounts were not supplied and could not be verified, so no
- * URL is invented here. Fill a value in and the icon turns into a real link
- * everywhere it appears (header, contact section, footer); while it is `null`
- * the icon renders in a clearly labelled "قريبًا" state instead of a dead link.
- *
- * WhatsApp expects a wa.me link, e.g. "https://wa.me/201xxxxxxxxx".
- */
-export const socialLinks: Record<SocialKey, string | null> = {
-  facebook: null,
-  tiktok: null,
-  instagram: null,
-  snapchat: null,
-  whatsapp: null,
+/** Official FALH accounts. */
+export const socialLinks: Record<SocialKey, string> = {
+  facebook: "https://facebook.com/faleh3",
+  tiktok: "https://tiktok.com/@faleh1414",
+  instagram: "https://instagram.com/faleh.2026",
+  youtube: "https://youtube.com/@faleh1414",
+  snapchat: "https://snapchat.com/add/faleh.app",
+  whatsapp: "https://wa.me/201509099022",
 };
 
 export const socialMeta: { key: SocialKey; label: string; brand: string }[] = [
   { key: "facebook", label: "فيسبوك", brand: "#1877F2" },
   { key: "tiktok", label: "تيك توك", brand: "#111111" },
   { key: "instagram", label: "إنستجرام", brand: "#E1306C" },
+  { key: "youtube", label: "يوتيوب", brand: "#FF0000" },
   { key: "snapchat", label: "سناب شات", brand: "#D9B400" },
   { key: "whatsapp", label: "واتساب", brand: "#25D366" },
 ];
